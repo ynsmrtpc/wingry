@@ -1,0 +1,5 @@
+active directory, grupları, hesapları çekme
+uzaktan uygulama kurma
+uygulama güncellemeye istisna ekleme
+yönetim paneli, kullanıcıların istatistiklerini görme kullanıcı detaylarını görme ve uzaktan işlem yapma
+patchmypc, pdq, ooshutup özellikleri ekleme
