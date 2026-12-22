@@ -89,7 +89,7 @@
             </tk:SettingsCard>
 
             <TextBlock Style="{StaticResource SectionHeader}" Text="Wingry güncellemesi" />
-            <tk:SettingsExpander x:Name="UpdExpander" Header="Uygulama güncellemesi">
+            <tk:SettingsExpander x:Name="UpdExpander" Header="Wingry güncellemesi">
                 <tk:SettingsExpander.HeaderIcon><FontIcon Glyph="&#xE895;" /></tk:SettingsExpander.HeaderIcon>
                 <tk:SettingsExpander.Description>
                     <TextBlock x:Name="UpdStatus" Style="{StaticResource Caption}" />

@@ -41,6 +41,7 @@ public sealed partial class SettingsPage : Page
         BuildIgnored();
         BuildBackups();
         ShowUpdateStatus();
+        if (UpdateService.Available is { } u) ShowUpdate(u);
         if (e.Parameter is "guncelle") { UpdExpander.IsExpanded = true; OnUpdCheck(this, new RoutedEventArgs()); }
     }
 
@@ -57,6 +58,17 @@ public sealed partial class SettingsPage : Page
             + (extra is null ? "" : " · " + extra);
     }
 
+    private void ShowUpdate(UpdateInfo u)
+    {
+        _update = u;
+        ShowUpdateStatus($"yeni sürüm var: {u.Version.ToString(3)}");
+        UpdInstall.Visibility = Visibility.Visible;
+        UpdNotesCard.Visibility = Visibility.Visible;
+        UpdNotesTitle.Text = $"Sürüm {u.Version.ToString(3)}" + (u.Published == default ? "" : $" · {Format.Date(u.Published)}") + $" · {Format.Bytes(u.Size)}";
+        UpdNotes.Text = string.IsNullOrWhiteSpace(u.Notes) ? "Sürüm notu yok." : u.Notes.Trim();
+        UpdExpander.IsExpanded = true;
+    }
+
     private async void OnUpdCheck(object sender, RoutedEventArgs e)
     {
         UpdCheck.IsEnabled = false; UpdRing.IsActive = true;
@@ -70,12 +82,7 @@ public sealed partial class SettingsPage : Page
                 ShowUpdateStatus("Wingry güncel");
                 return;
             }
-            ShowUpdateStatus($"yeni sürüm var: {_update.Version.ToString(3)}");
-            UpdInstall.Visibility = Visibility.Visible;
-            UpdNotesCard.Visibility = Visibility.Visible;
-            UpdNotesTitle.Text = $"Sürüm {_update.Version.ToString(3)}" + (_update.Published == default ? "" : $" · {Format.Date(_update.Published)}") + $" · {Format.Bytes(_update.Size)}";
-            UpdNotes.Text = string.IsNullOrWhiteSpace(_update.Notes) ? "Sürüm notu yok." : _update.Notes.Trim();
-            UpdExpander.IsExpanded = true;
+            ShowUpdate(_update);
         }
         catch (Exception ex)
         {

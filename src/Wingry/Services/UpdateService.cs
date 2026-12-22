@@ -48,8 +48,13 @@ public static class UpdateService
 
     private static Version Normalize(Version v) => new(v.Major, Math.Max(0, v.Minor), Math.Max(0, v.Build));
 
+    /// <summary>Son denetimde bulunan yeni sürüm; Ayarlar sayfası yeniden denetlemeden gösterir.</summary>
+    public static UpdateInfo? Available { get; private set; }
+
     /// <summary>Yeni sürüm varsa döner; yoksa null. Ağ hatasında istisna fırlatır.</summary>
-    public static async Task<UpdateInfo?> CheckAsync(CancellationToken ct = default)
+    public static async Task<UpdateInfo?> CheckAsync(CancellationToken ct = default) => Available = await FetchAsync(ct);
+
+    private static async Task<UpdateInfo?> FetchAsync(CancellationToken ct)
     {
         using var resp = await Http.GetAsync($"https://api.github.com/repos/{Repo}/releases/latest", ct);
         Settings.Set("guncelleme_son_kontrol", DateTime.Now.ToString("O"));
@@ -119,6 +124,7 @@ public static class UpdateService
         Log.Write($"Wingry güncelleniyor: {Current} → {run}");
         SingleInstance.Release();
         Process.Start(new ProcessStartInfo(run) { UseShellExecute = false, ArgumentList = { "--bekle", Environment.ProcessId.ToString() } });
+        TrayIcon.Dispose(); // yoksa bildirim alanında ölü simge kalır
         Environment.Exit(0);
     }
 }

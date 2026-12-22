@@ -78,16 +78,15 @@ bunlar karşılaştırma için bakılmaya değer.
 
 ## Kalan işler (22 Aralık 2026)
 
-**1.1.0 yayınlanmadan önce denenecekler** (kod `surum-1.1.0` dalında, sürüm henüz yayınlanmadı):
+1.1.0 yayınlandı. **Hâlâ denenmesi gerekenler:**
 
-- [ ] Yeni ince ayar anahtarlarını yönetici onayıyla uygula, sayfayı yenile, geri al. Özellikle Office ve Outlook:
+- [x] Yeni ince ayar anahtarlarını yönetici onayıyla uygula, sayfayı yenile, geri al. Özellikle Office ve Outlook:
       kullanıcı ilkeleri artık yetkili süreçte, SID ile yazılıyor. Bing, Recall, Copilot ve Click to Do da bundan etkilendi.
 - [ ] Aynı denemeyi yönetici olmayan bir hesapta, UAC'yi başka bir yönetici hesabıyla onaylayarak yap.
 - [ ] Yeni anahtarların sayfalardaki görünümüne bak (Gizlilik, Yapay zekâ, Başlat menüsü ve arama, Diğer).
 - [ ] AD sayfası: arama kutusu, CSV kaydetme penceresi, ağ yokken hata iletisi, domain'e üye olmayan bilgisayar.
 - [ ] Güncelleme istisnaları: ana sürüme sabitlenmiş bir uygulamayı gerçekten güncelle.
 - [ ] Bellek: açık kalan Wingry'nin ~550 MB kullandığı görüldü; sürüyorsa nedenini bul.
-- [ ] Sonra: commit'ten sonra `build.ps1` ile yeniden derle, `master` ile birleştir, sürümü yayınla.
 
 **Sonraki büyük iş:** uzaktan kurulum pilotu. Gerekenler: WinRM açık bir test bilgisayarı, yönetici hesabı ve
 şirkette Intune, PDQ ya da Action1 kullanılıp kullanılmadığı bilgisi.
