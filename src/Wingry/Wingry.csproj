@@ -49,6 +49,6 @@
 
   <ItemGroup>
     <Content Include="Assets\**" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="Data\**" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Data\**" Exclude="**\.omc\**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
