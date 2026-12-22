@@ -91,8 +91,16 @@
                 <AppBarButton x:Name="BtnUpdateAll" Label="Tümünü güncelle" Click="OnUpdateAll" Visibility="Collapsed">
                     <AppBarButton.Icon><FontIcon Glyph="&#xE8B3;" /></AppBarButton.Icon>
                 </AppBarButton>
-                <AppBarButton x:Name="BtnIgnore" Label="Yoksay" Click="OnIgnore" Visibility="Collapsed">
+                <AppBarButton x:Name="BtnIgnore" Label="İstisna" Visibility="Collapsed" ToolTipService.ToolTip="Seçili uygulamalar için güncelleme istisnası">
                     <AppBarButton.Icon><FontIcon Glyph="&#xE7BA;" /></AppBarButton.Icon>
+                    <AppBarButton.Flyout>
+                        <MenuFlyout>
+                            <MenuFlyoutItem Text="Hiç güncelleme" Click="OnRuleBlock" />
+                            <MenuFlyoutItem Text="Yalnızca yüklü ana sürümde güncelle (ör. 3.x)" Click="OnRuleMajor" />
+                            <MenuFlyoutSeparator />
+                            <MenuFlyoutItem Text="Yalnızca Wingry'de gizle" Click="OnRuleHide" />
+                        </MenuFlyout>
+                    </AppBarButton.Flyout>
                 </AppBarButton>
                 <AppBarButton x:Name="BtnUninstall" Label="Kaldır" Click="OnUninstall">
                     <AppBarButton.Icon><FontIcon Glyph="&#xE74D;" /></AppBarButton.Icon>

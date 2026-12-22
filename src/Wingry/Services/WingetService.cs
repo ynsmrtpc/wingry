@@ -15,6 +15,8 @@ public sealed class PackageInfo
     public string Source { get; init; } = "";
     public bool IsInstalled => InstalledVersion.Length > 0;
     public bool HasUpdate { get; set; }
+    /// <summary>"3.x içinde kal" istisnasında kurulacak sürüm; boşsa en yenisi.</summary>
+    public string TargetVersion { get; init; } = "";
     internal CatalogPackage? Native { get; init; }
 }
 
@@ -101,11 +103,32 @@ public static class WingetService
         return _remote = res.PackageCatalog;
     }
 
-    private static PackageInfo ToInfo(CatalogPackage p, bool checkUpdate)
+    /// <summary>Ana sürümü sabitlenmiş paket: aynı ana sürümdeki en yeni sürüm yüklüden yeniyse onu döndürür.</summary>
+    private static string? UpdateWithin(CatalogPackage p, string major)
+    {
+        try
+        {
+            var inst = p.InstalledVersion;
+            var versions = p.AvailableVersions; // yeniden eskiye sıralı
+            for (int i = 0; i < versions.Count; i++)
+            {
+                var v = versions[i].Version;
+                if (UpdateRules.MajorOf(v) != major) continue;
+                // En yeni sürümse karar winget'in: uygun kurulum dosyası gibi koşullara da bakar
+                if (v == p.DefaultInstallVersion?.Version) return p.IsUpdateAvailable ? v : null;
+                return inst.CompareToVersion(v) == CompareResult.Lesser ? v : null;
+            }
+        }
+        catch (Exception ex) { Log.Error("Sürüm sabiti " + SafeStr(() => p.Id), ex); }
+        return null; // emin değilsek güncelleme önerme
+    }
+
+    private static PackageInfo ToInfo(CatalogPackage p, bool checkUpdate, string? major = null)
     {
         var inst = p.InstalledVersion;
         var def = p.DefaultInstallVersion;
-        bool upd = checkUpdate && inst is not null && SafeBool(() => p.IsUpdateAvailable);
+        string? target = major is not null && inst is not null ? UpdateWithin(p, major) : null;
+        bool upd = checkUpdate && inst is not null && (major is null ? SafeBool(() => p.IsUpdateAvailable) : target is not null);
         string src = "";
         try { src = def?.PackageCatalog?.Info?.Name ?? ""; } catch { }
         if (src.Length == 0)
@@ -119,7 +142,8 @@ public static class WingetService
             Id = p.Id,
             Name = p.Name,
             InstalledVersion = inst?.Version ?? "",
-            AvailableVersion = upd ? def?.Version ?? "" : (inst is null ? def?.Version ?? "" : ""),
+            TargetVersion = target ?? "",
+            AvailableVersion = target is not null ? target : upd ? def?.Version ?? "" : (inst is null ? def?.Version ?? "" : ""),
             Publisher = SafeStr(() => inst?.Publisher ?? def?.Publisher ?? ""),
             Source = src,
             HasUpdate = upd,
@@ -144,8 +168,9 @@ public static class WingetService
                 var pk = new CatalogPackage[n];
                 for (int i = 0; i < n; i++) pk[i] = res.Matches[i].CatalogPackage;
                 var outp = new PackageInfo[n];
+                var pins = UpdateRules.Pins();
                 Parallel.For(0, n, new ParallelOptions { MaxDegreeOfParallelism = 16, CancellationToken = ct },
-                    i => outp[i] = ToInfo(pk[i], true));
+                    i => outp[i] = ToInfo(pk[i], true, pins.TryGetValue(pk[i].Id, out var pin) && !pin.Blocked ? pin.Rule : null));
                 Available = true; LastError = null;
                 return outp.OrderBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
             }), ct);
@@ -258,6 +283,9 @@ public static class WingetService
                 AcceptPackageAgreements = true,
                 AllowUpgradeToUnknownVersion = true,
             };
+            if (kind == OpKind.Upgrade && pkg.TargetVersion.Length > 0)
+                io.PackageVersionId = native.AvailableVersions.FirstOrDefault(v => v.Version == pkg.TargetVersion)
+                    ?? throw new InvalidOperationException($"{pkg.TargetVersion} sürümü depoda bulunamadı.");
             IAsyncOperationWithProgress<InstallResult, InstallProgress> iop =
                 kind == OpKind.Upgrade ? Pm.UpgradePackageAsync(native, io) : Pm.InstallPackageAsync(native, io);
             iop.Progress = (_, p) => progress?.Report(p.State switch

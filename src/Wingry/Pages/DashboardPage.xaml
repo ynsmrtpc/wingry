@@ -76,7 +76,7 @@
                     <tk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xEEA0;" /></tk:SettingsCard.HeaderIcon>
                     <ProgressRing x:Name="RamRing" Width="20" Height="20" IsActive="False" />
                 </tk:SettingsCard>
-                <tk:SettingsCard Header="Tüm uygulamaları güncelle" Description="Yoksayılanlar dışındaki tüm güncellemeleri sıraya alır" IsClickEnabled="True" Click="OnUpdateAll">
+                <tk:SettingsCard Header="Tüm uygulamaları güncelle" Description="İstisnalar dışındaki tüm güncellemeleri sıraya alır" IsClickEnabled="True" Click="OnUpdateAll">
                     <tk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE896;" /></tk:SettingsCard.HeaderIcon>
                 </tk:SettingsCard>
                 <tk:SettingsCard Header="Önerilen gizlilik ayarlarını uygula" Description="Telemetri, öneriler, Bing araması, Copilot ve Recall kapatılır. Önce geri yükleme noktası alınır." IsClickEnabled="True" Click="OnRecommended">

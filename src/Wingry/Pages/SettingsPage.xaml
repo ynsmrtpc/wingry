@@ -25,11 +25,15 @@
                     <ToggleSwitch x:Name="AutoStartToggle" OnContent="Açık" OffContent="Kapalı" Toggled="OnAutoStart" />
                 </tk:SettingsExpander.Content>
                 <tk:SettingsExpander.Items>
-                    <tk:SettingsCard Header="Küçültülmüş başlat" Description="Açılışta pencere görev çubuğunda simge durumunda bekler; RAM eşiği ve güncelleme denetimi arka planda çalışır.">
+                    <tk:SettingsCard Header="Arka planda başlat" Description="Açılışta pencere gösterilmez; Wingry bildirim alanında (gizli simgeler) bekler. RAM eşiği ve güncelleme denetimi arka planda çalışır.">
                         <ToggleSwitch x:Name="AutoMinToggle" OnContent="Açık" OffContent="Kapalı" Toggled="OnAutoMin" />
                     </tk:SettingsCard>
                 </tk:SettingsExpander.Items>
             </tk:SettingsExpander>
+            <tk:SettingsCard Header="Kapatınca arka planda çalış" Description="Pencereyi kapatınca Wingry bildirim alanında (gizli simgeler) çalışmaya devam eder; simgeye tıklayınca geri açılır. Tamamen çıkmak için simgeye sağ tıklayıp Çıkış'ı seçin.">
+                <tk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE7E7;" /></tk:SettingsCard.HeaderIcon>
+                <ToggleSwitch x:Name="CloseToTrayToggle" OnContent="Açık" OffContent="Kapalı" Toggled="OnCloseToTray" />
+            </tk:SettingsCard>
 
             <TextBlock Style="{StaticResource SectionHeader}" Text="Uygulama yönetimi" />
             <tk:SettingsCard Header="Sessiz kurulum" Description="Kurulum sihirbazları gösterilmeden, varsayılan seçeneklerle kurar.">
@@ -44,7 +48,7 @@
                 <tk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE719;" /></tk:SettingsCard.HeaderIcon>
                 <ToggleSwitch x:Name="Store" Toggled="OnStore" />
             </tk:SettingsCard>
-            <tk:SettingsExpander x:Name="IgnoredExpander" Header="Yoksayılan güncellemeler" Description="Bu paketler güncelleme listesinde ve zamanlanmış güncellemede atlanır.">
+            <tk:SettingsExpander x:Name="IgnoredExpander" Header="Güncelleme istisnaları" Description="Güncellenmeyen ya da ana sürümü sabitlenen uygulamalar.">
                 <tk:SettingsExpander.HeaderIcon><FontIcon Glyph="&#xE7BA;" /></tk:SettingsExpander.HeaderIcon>
                 <tk:SettingsExpander.Items>
                     <tk:SettingsCard ContentAlignment="Left">
@@ -52,6 +56,14 @@
                     </tk:SettingsCard>
                 </tk:SettingsExpander.Items>
             </tk:SettingsExpander>
+
+            <StackPanel x:Name="CompanySection" Visibility="Collapsed">
+                <TextBlock Style="{StaticResource SectionHeader}" Text="Şirket" />
+                <tk:SettingsCard Header="Active Directory sayfası" Description="Şirket etki alanındaki kullanıcı, grup ve bilgisayarları menüde gösterir. Windows oturumunuzla yalnızca okur; hiçbir kayıt değiştirilmez.">
+                    <tk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE716;" /></tk:SettingsCard.HeaderIcon>
+                    <ToggleSwitch x:Name="DirectoryToggle" OnContent="Açık" OffContent="Kapalı" Toggled="OnDirectory" />
+                </tk:SettingsCard>
+            </StackPanel>
 
             <TextBlock Style="{StaticResource SectionHeader}" Text="Güvenlik ağı" />
             <tk:SettingsCard Header="Sistem geri yükleme noktası oluştur" Description="İnce ayarlardan önce önerilir. Yönetici izni ister; birkaç dakika sürebilir.">

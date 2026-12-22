@@ -117,6 +117,7 @@ public static class UpdateService
             catch (Exception ex) { Log.Error("Güncelleme: başlatıcı değiştirilemedi", ex); }
         }
         Log.Write($"Wingry güncelleniyor: {Current} → {run}");
+        SingleInstance.Release();
         Process.Start(new ProcessStartInfo(run) { UseShellExecute = false, ArgumentList = { "--bekle", Environment.ProcessId.ToString() } });
         Environment.Exit(0);
     }

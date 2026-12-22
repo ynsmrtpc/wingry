@@ -22,6 +22,8 @@ public static class Program
         }
 
         WinRT.ComWrappersSupport.InitializeComWrappers();
+        // Wingry arka planda açıksa yeni pencere açma, mevcut olanı öne getir.
+        if (!SingleInstance.TryBecomeMain()) return 0;
         Application.Start(p =>
         {
             var context = new DispatcherQueueSynchronizationContext(DispatcherQueue.GetForCurrentThread());

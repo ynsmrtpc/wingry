@@ -26,7 +26,8 @@ public sealed class PackageRow
         else
         {
             VersionLabel = "Yüklü sürüm"; Version = p.InstalledVersion;
-            AvailableLabel = "Yeni sürüm"; Available = p.HasUpdate ? p.AvailableVersion : "";
+            AvailableLabel = "Yeni sürüm"; Available = p.HasUpdate && !UpdateRules.IsBlocked(p.Id) ? p.AvailableVersion : "";
+            if (UpdateRules.Describe(p.Id) is { } rule) Sub = $"{rule}  ·  {Sub}";
         }
         HasAvailable = Available.Length > 0;
         Source = p.Source;
@@ -242,7 +243,14 @@ public sealed partial class AppsPage : Page
 
     private void OnInstall(object sender, RoutedEventArgs e) => Queue(OpKind.Install, Selected().Where(p => !p.IsInstalled).ToList());
 
-    private void OnUpdate(object sender, RoutedEventArgs e) => Queue(OpKind.Upgrade, Selected().Where(p => p.HasUpdate).ToList());
+    private void OnUpdate(object sender, RoutedEventArgs e)
+    {
+        var sel = Selected().Where(p => p.HasUpdate).ToList();
+        var go = sel.Where(p => !UpdateRules.IsBlocked(p.Id)).ToList();
+        if (go.Count < sel.Count)
+            Ui.Toast("İstisnalar atlandı", $"{sel.Count - go.Count} uygulama 'Hiç güncelleme' olarak işaretli. Güncellemek için önce istisnayı kaldırın.", InfoBarSeverity.Informational, 7);
+        Queue(OpKind.Upgrade, go);
+    }
 
     private void OnUpdateAll(object sender, RoutedEventArgs e) => Queue(OpKind.Upgrade, Source().ToList());
 
@@ -255,13 +263,42 @@ public sealed partial class AppsPage : Page
             Queue(OpKind.Uninstall, sel);
     }
 
-    private void OnIgnore(object sender, RoutedEventArgs e)
+    // ---------------------------------------------------------------- güncelleme istisnaları
+
+    private enum Rule { Block, Major, Hide, Remove }
+
+    private void OnRuleBlock(object sender, RoutedEventArgs e) => _ = SetRuleAsync(Rule.Block, Selected());
+    private void OnRuleMajor(object sender, RoutedEventArgs e) => _ = SetRuleAsync(Rule.Major, Selected());
+    private void OnRuleHide(object sender, RoutedEventArgs e) => _ = SetRuleAsync(Rule.Hide, Selected());
+
+    private static async Task SetRuleAsync(Rule rule, List<PackageInfo> pkgs)
     {
-        var set = Settings.GetSet(Settings.IgnoredUpdates);
-        foreach (var p in Selected()) set.Add(p.Id);
-        Settings.SetSet(Settings.IgnoredUpdates, set);
-        Ui.Toast("Yoksayıldı", "Bu uygulamaların güncellemeleri artık listelenmeyecek. Ayarlar'dan geri alabilirsiniz.", InfoBarSeverity.Informational);
+        if (pkgs.Count == 0) return;
+        var errors = new List<string>();
+        foreach (var p in pkgs)
+        {
+            string? err = null;
+            switch (rule)
+            {
+                case Rule.Block: err = await UpdateRules.BlockAsync(p); break;
+                case Rule.Major: err = await UpdateRules.KeepMajorAsync(p); break;
+                case Rule.Remove: err = await UpdateRules.RemoveAsync(p.Id); break;
+                default: UpdateRules.HideOnly(p.Id); break;
+            }
+            if (err is not null) errors.Add($"{p.Name}: {err}");
+        }
+        if (errors.Count > 0)
+            Ui.Error("Bazı istisnalar kaydedilemedi", string.Join("\n", errors.Take(4)) + (rule == Rule.Block ? "\nBu uygulamalar yalnızca Wingry'de gizlendi." : ""));
+        else if (rule == Rule.Remove) Ui.Toast("İstisna kaldırıldı", "Güncellemeler yeniden listelenecek.", InfoBarSeverity.Informational);
+        else
+            Ui.Toast("İstisna kaydedildi", rule switch
+            {
+                Rule.Block => "Bu uygulamalar toplu güncellemelerde atlanacak; winget de aynı kurala uyacak.",
+                Rule.Major => "Yalnızca yüklü ana sürümün güncellemeleri önerilecek; winget de aynı kurala uyacak.",
+                _ => "Güncellemeler Wingry'de listelenmeyecek. winget bu kuraldan etkilenmez.",
+            } + " Ayarlar'dan geri alabilirsiniz.", InfoBarSeverity.Informational, 7);
         AppState.NotifyChanged();
+        if (rule is Rule.Major or Rule.Remove) await AppState.RefreshAfterRuleAsync();
     }
 
     private void OnRefresh(object sender, RoutedEventArgs e)
@@ -274,6 +311,10 @@ public sealed partial class AppsPage : Page
     {
         if ((sender as FrameworkElement)?.Tag is not PackageRow row) return;
         var p = row.Package;
+        // Keşfet sonucunda en yeni sürüm yazar; yüklü uygulamada sürüm sabitini bilen kaydı kullan
+        if (_tab == "discover" && p.IsInstalled)
+            p = AppState.Installed.FirstOrDefault(i => i.Id.Equals(p.Id, StringComparison.OrdinalIgnoreCase)) ?? p;
+        var rule = UpdateRules.Describe(p.Id);
         var menu = new MenuFlyout();
         void Add(string text, string glyph, Action a, bool enabled = true)
         {
@@ -282,17 +323,34 @@ public sealed partial class AppsPage : Page
             menu.Items.Add(it);
         }
         if (!p.IsInstalled) Add("Kur", "", () => Queue(OpKind.Install, [p]));
-        if (p.HasUpdate) Add($"{p.AvailableVersion} sürümüne güncelle", "", () => Queue(OpKind.Upgrade, [p]));
+        if (p.HasUpdate && !UpdateRules.IsBlocked(p.Id)) Add($"{p.AvailableVersion} sürümüne güncelle", "", () => Queue(OpKind.Upgrade, [p]));
         if (p.IsInstalled)
             Add("Kaldır", "", async () =>
             {
                 if (await Ui.ConfirmAsync($"{p.Name} kaldırılsın mı?", p.Id, "Kaldır", danger: true)) Queue(OpKind.Uninstall, [p]);
             });
-        if (p.HasUpdate)
-            Add("Bu güncellemeyi yoksay", "", () =>
+        if (UpdateRules.CanPin(p) || rule is not null)
+        {
+            var sub = new MenuFlyoutSubItem { Text = "Güncelleme istisnası", Icon = new FontIcon { Glyph = "\uE7BA" } };
+            void AddRule(string text, Rule r)
             {
-                var s = Settings.GetSet(Settings.IgnoredUpdates); s.Add(p.Id); Settings.SetSet(Settings.IgnoredUpdates, s); AppState.NotifyChanged();
-            });
+                var it = new MenuFlyoutItem { Text = text };
+                it.Click += (_, _) => _ = SetRuleAsync(r, [p]);
+                sub.Items.Add(it);
+            }
+            if (UpdateRules.CanPin(p))
+            {
+                AddRule("Hiç güncelleme", Rule.Block);
+                if (UpdateRules.MajorOf(p.InstalledVersion) is { } major) AddRule($"Yalnızca {major}.x içinde güncelle", Rule.Major);
+                if (rule is null) AddRule("Yalnızca Wingry'de gizle", Rule.Hide);
+            }
+            if (rule is not null)
+            {
+                if (sub.Items.Count > 0) sub.Items.Add(new MenuFlyoutSeparator());
+                AddRule($"İstisnayı kaldır ({rule})", Rule.Remove);
+            }
+            menu.Items.Add(sub);
+        }
         menu.Items.Add(new MenuFlyoutSeparator());
         Add("Kimliği kopyala", "", () =>
         {

@@ -44,7 +44,8 @@ No .NET or other runtime needs to be installed.
 ## Features
 
 ### Apps
-- **Installed / Updates / Discover:** search the winget repository; install, update or remove in bulk; ignore specific updates.
+- **Installed / Updates / Discover:** search the winget repository; install, update or remove in bulk.
+- **Update exceptions:** never update an app, or keep it on its installed major version (e.g. 3.x); stored with `winget pin`, so winget honors it too.
 - **Silent installs:** one UAC prompt at the start of the queue, then every package installs in the background.
 - **Ready-made bundles:** Essentials, Developer, Office, Gaming, Design and System tools; already installed apps are skipped.
 - **Your own bundles:** build a bundle from selected apps, edit it, export / import it as `.json`.
@@ -57,6 +58,8 @@ No .NET or other runtime needs to be installed.
   folder tree, breakdown by file type, **duplicate finder** (size + SHA-256) and safe disk cleanup.
 - **Startup apps** and **Services:** enable / disable in line with Task Manager; critical Windows services are protected.
 - **Schedulers:** Windows tasks for RAM cleanup and app updates that run even while Wingry is closed.
+- **Runs in the background:** closing the window keeps Wingry in the notification area (can be turned off in Settings);
+  right-click the icon to exit.
 
 ### Tweaks (based on [Win11Debloat](https://github.com/Raphire/Win11Debloat))
 Privacy and telemetry, AI (Copilot, Recall), Start menu and search, taskbar, File Explorer, appearance,
@@ -71,7 +74,10 @@ Windows Update, gaming, multitasking and optional features, each on its own page
 - **Power and battery:** power plans, Ultimate Performance plan, hibernation, battery health report.
 - **Context menu:** hide / show right-click entries (reversible, no admin needed).
 - **System repair:** disk health, DISM and SFC repair.
-- **Hosts file:** editor and an ad / tracker blocklist.
+
+### Company (domain-joined PCs)
+- **Active Directory viewer:** users, groups and computers with search, filters (locked, disabled, password expiring,
+  inactive for 90 days), group memberships and CSV export. Strictly read-only; off by default, enable it in Settings.
 
 The search box in the title bar searches pages, tweaks and the winget repository at once.
 
@@ -122,7 +128,7 @@ During development: `dotnet build src\Wingry -c Debug`.
 | Argument | What it does |
 |---|---|
 | `--sayfa <name>` | Open on a given page: `dashboard`, `apps`, `memory`, `disk`, `startup`, `services`, `settings`, `tweak:AI`… |
-| `--baslangic` | Used at sign-in; optionally starts minimized |
+| `--baslangic` | Used at sign-in; optionally starts hidden in the notification area |
 | `--task ram [--deep]` | Headless RAM cleanup (scheduled task) |
 | `--task update [--notify]` | Headless update, or notify only |
 | `--task profil <file.json>` | Exports this PC's profile (for scripted backups) |
@@ -152,6 +158,5 @@ Wingry is released under the [MIT License](LICENSE).
 - Tweak and bloatware definitions: [Win11Debloat](https://github.com/Raphire/Win11Debloat), © Raphire, MIT,
   see `src/Wingry/Data/Win11Debloat/LICENSE.txt`
 - UI components: Windows Community Toolkit, MIT
-- Ad blocking list: [StevenBlack/hosts](https://github.com/StevenBlack/hosts) (optional, downloaded from within the app)
 
 The previous PyQt version (Wingy) lives at the [`v0-python`](https://github.com/ynsmrtpc/wingry/tree/v0-python) tag.

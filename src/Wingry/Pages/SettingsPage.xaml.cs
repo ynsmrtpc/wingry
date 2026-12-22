@@ -21,6 +21,9 @@ public sealed partial class SettingsPage : Page
         AutoStartToggle.IsOn = AutoStart.IsEnabled;
         AutoMinToggle.IsOn = Settings.GetBool("baslangicta_kucuk", true);
         AutoMinToggle.IsEnabled = AutoStartToggle.IsOn;
+        CloseToTrayToggle.IsOn = Settings.GetBool(TrayIcon.CloseToTraySetting, true);
+        CompanySection.Visibility = DirectoryService.IsDomainJoined ? Visibility.Visible : Visibility.Collapsed;
+        DirectoryToggle.IsOn = DirectoryService.IsEnabled;
         var ver = typeof(App).Assembly.GetName().Version;
         AboutText.Text =
             $"Sürüm {ver?.ToString(3)} · .NET {Environment.Version} · WinUI 3 (Windows App SDK)\n" +
@@ -136,6 +139,14 @@ public sealed partial class SettingsPage : Page
     }
 
     private void OnAutoMin(object sender, RoutedEventArgs e) { if (_init) Settings.Set("baslangicta_kucuk", AutoMinToggle.IsOn); }
+    private void OnCloseToTray(object sender, RoutedEventArgs e) { if (_init) Settings.Set(TrayIcon.CloseToTraySetting, CloseToTrayToggle.IsOn); }
+
+    private void OnDirectory(object sender, RoutedEventArgs e)
+    {
+        if (!_init) return;
+        Settings.Set(DirectoryService.EnabledSetting, DirectoryToggle.IsOn);
+        App.Window?.UpdateCompanyMenu();
+    }
 
     private void OnBatch(object sender, RoutedEventArgs e) { if (_init) Settings.Set(Settings.ElevatedBatch, Batch.IsOn); }
 
@@ -149,26 +160,42 @@ public sealed partial class SettingsPage : Page
     private void BuildIgnored()
     {
         IgnoredList.Children.Clear();
-        var set = Settings.GetSet(Settings.IgnoredUpdates);
-        IgnoredExpander.Description = set.Count == 0 ? "Yoksayılan güncelleme yok." : $"{set.Count} paket yoksayılıyor.";
-        foreach (var id in set.Order())
+        var pins = UpdateRules.Pins();
+        var ids = UpdateRules.AllIds();
+        IgnoredExpander.Description = ids.Count == 0 ? "İstisna yok. Uygulamalar sayfasında bir satırın … menüsünden ekleyebilirsiniz." : $"{ids.Count} uygulamada istisna var.";
+        foreach (var id in ids)
         {
-            var name = AppState.Installed.FirstOrDefault(p => p.Id.Equals(id, StringComparison.OrdinalIgnoreCase))?.Name ?? id;
-            var btn = new Button { Content = "Geri al", Tag = id };
-            btn.Click += (s, _) =>
+            var app = AppState.Installed.FirstOrDefault(p => p.Id.Equals(id, StringComparison.OrdinalIgnoreCase));
+            var text = new StackPanel();
+            text.Children.Add(new TextBlock { Text = app?.Name ?? id, TextTrimming = TextTrimming.CharacterEllipsis });
+            text.Children.Add(new TextBlock { Text = $"{UpdateRules.Describe(id)}  ·  {id}", Style = (Style)Application.Current.Resources["Caption"] });
+            var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, VerticalAlignment = VerticalAlignment.Center };
+
+            void AddButton(string label, Func<Task<string?>> action, bool rescan)
             {
-                var cur = Settings.GetSet(Settings.IgnoredUpdates);
-                cur.Remove((string)((Button)s).Tag);
-                Settings.SetSet(Settings.IgnoredUpdates, cur);
-                AppState.NotifyChanged();
-                BuildIgnored();
-            };
+                var b = new Button { Content = label };
+                b.Click += async (_, _) =>
+                {
+                    buttons.IsHitTestVisible = false; b.IsEnabled = false;
+                    var err = await action();
+                    if (err is not null) Ui.Error("İstisna değiştirilemedi", err);
+                    AppState.NotifyChanged();
+                    BuildIgnored();
+                    if (rescan && err is null) await AppState.RefreshAfterRuleAsync();
+                };
+                buttons.Children.Add(b);
+            }
+            // Eski "Yoksay" kayıtları: tek tıkla winget'e de bildir
+            if (!pins.ContainsKey(id) && app is not null && UpdateRules.CanPin(app))
+                AddButton("winget'e de uygula", () => UpdateRules.BlockAsync(app), false);
+            AddButton("Kaldır", () => UpdateRules.RemoveAsync(id), true);
+
             var row = new Grid { ColumnSpacing = 12, MinWidth = 520 };
             row.ColumnDefinitions.Add(new ColumnDefinition());
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            row.Children.Add(new TextBlock { Text = $"{name}  ·  {id}", VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis });
-            Grid.SetColumn(btn, 1);
-            row.Children.Add(btn);
+            row.Children.Add(text);
+            Grid.SetColumn(buttons, 1);
+            row.Children.Add(buttons);
             IgnoredList.Children.Add(row);
         }
     }

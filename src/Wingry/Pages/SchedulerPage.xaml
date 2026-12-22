@@ -89,8 +89,8 @@
                             <x:String>Yalnızca güncelleme olduğunu bildir</x:String>
                         </RadioButtons>
                     </tk:SettingsCard>
-                    <tk:SettingsCard Header="Yoksayılanlar" Description="Uygulamalar &gt; Güncellemeler'de 'Yoksay' dediğiniz paketler zamanlanmış güncellemede de atlanır.">
-                        <HyperlinkButton Content="Yoksayılanları yönet" Click="OnIgnored" />
+                    <tk:SettingsCard Header="Güncelleme istisnaları" Description="Uygulamalar sayfasında eklediğiniz istisnalar zamanlanmış güncellemede de geçerlidir.">
+                        <HyperlinkButton Content="İstisnaları yönet" Click="OnIgnored" />
                     </tk:SettingsCard>
                     <tk:SettingsCard>
                         <StackPanel Orientation="Horizontal" Spacing="8">

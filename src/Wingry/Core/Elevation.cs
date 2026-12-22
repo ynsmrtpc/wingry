@@ -133,12 +133,18 @@ public static class Elevation
 
     public static void RestartAsAdmin()
     {
+        // Yeni (yönetici) süreç tek kopya kontrolünde bize devretmesin diye anahtarı bırak.
+        SingleInstance.Release();
         try
         {
             Process.Start(new ProcessStartInfo(Paths.ExePath) { UseShellExecute = true, Verb = "runas" });
             Environment.Exit(0);
         }
-        catch (Win32Exception) { /* kullanıcı vazgeçti */ }
+        catch (Win32Exception)
+        {
+            // Kullanıcı vazgeçti: anahtarı geri al
+            SingleInstance.TryBecomeMain();
+        }
     }
 
     private static void TryDelete(string p) { try { File.Delete(p); } catch { } }

@@ -149,7 +149,8 @@ public static class OperationQueue
         {
             var action = i.Kind switch { OpKind.Install => "install", OpKind.Upgrade => "upgrade", _ => "uninstall" };
             var src = i.Package.Source is "winget" or "msstore" ? i.Package.Source : "";
-            return $"winget|{action}|{i.Package.Id}|{src}";
+            var version = i.Kind == OpKind.Upgrade ? i.Package.TargetVersion : "";
+            return $"winget|{action}|{i.Package.Id}|{src}|{version}";
         }).ToList();
 
         var w = await Elevation.RunWithProgressAsync(cmds, line =>

@@ -7,7 +7,7 @@
     <RootNamespace>Wingry</RootNamespace>
     <AssemblyName>Wingry</AssemblyName>
     <Product>Wingry</Product>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Platforms>x64;ARM64</Platforms>
     <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
     <Platform Condition="'$(Platform)' == '' or '$(Platform)' == 'AnyCPU'">x64</Platform>
@@ -44,6 +44,7 @@
     <PackageReference Include="Microsoft.WindowsPackageManager.ComInterop" Version="1.29.380" />
     <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.2.251219" />
     <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.0" />
+    <PackageReference Include="System.DirectoryServices" Version="10.0.0" />
   </ItemGroup>
 
   <ItemGroup>

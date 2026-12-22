@@ -15,9 +15,9 @@ Kullanılıyorsa paneli sıfırdan yazmak yerine Wingry'yi onlara bağlamak çok
 
 | # | Özellik | Yapılabilir mi | Zorluk | Durum |
 |---|---|---|---|---|
-| 1 | Active Directory: grupları ve hesapları çekme | Evet | Düşük | Yok |
+| 1 | Active Directory: grupları ve hesapları çekme | Evet | Düşük | **Yapıldı** (salt okunur sayfa) |
 | 2 | Uzaktan uygulama kurma | Evet | Orta–yüksek | Yok |
-| 3 | Uygulama güncellemeye istisna ekleme | Evet | Düşük | **Kısmen var** |
+| 3 | Uygulama güncellemeye istisna ekleme | Evet | Düşük | **Yapıldı** (`winget pin`; merkezden dağıtım madde 4) |
 | 4 | Yönetim paneli (istatistik, kullanıcı detayı, uzaktan işlem) | Evet | **En yüksek** | Yok |
 | 5 | PatchMyPC, PDQ, O&O ShutUp özellikleri | Kısmen | Değişken | Kısmen var |
 

@@ -36,6 +36,13 @@ public static class AppState
         }
     }
 
+    /// <summary>Kural değişince: süren tarama eski kuralla başlamış olabilir, bitmesini bekleyip yeniden tara.</summary>
+    public static async Task RefreshAfterRuleAsync()
+    {
+        if (Loading) await RefreshInstalledAsync();
+        await RefreshInstalledAsync();
+    }
+
     private static async Task RefreshCore()
     {
         Loading = true; Changed?.Invoke();

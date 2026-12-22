@@ -36,7 +36,8 @@ Yerel WinUI 3 arayüzü · winget ile kur / güncelle / kaldır · RAM ve disk a
 ## Özellikler
 
 ### Uygulamalar
-- **Yüklü / Güncellemeler / Keşfet:** winget deposunda arama, toplu kur · güncelle · kaldır, güncelleme yoksayma.
+- **Yüklü / Güncellemeler / Keşfet:** winget deposunda arama, toplu kur · güncelle · kaldır.
+- **Güncelleme istisnaları:** Bir uygulamayı hiç güncelleme ya da yalnızca yüklü ana sürümde (ör. 3.x) tut; `winget pin` ile kaydedilir, winget de uyar.
 - **Sessiz kurulum:** Kuyruk başında tek UAC onayı, sonra tüm paketler arka planda kurulur.
 - **Hazır paketler:** Temel, Geliştirici, Ofis, Oyuncu, Tasarım, Sistem araçları; yüklü olanlar atlanır.
 - **Kendi paketlerin:** Seçili uygulamalardan paket oluştur, düzenle, `.json` olarak dışa / içe aktar.
@@ -49,6 +50,8 @@ Yerel WinUI 3 arayüzü · winget ile kur / güncelle / kaldır · RAM ve disk a
   klasör ağacı, türlere göre dağılım, **kopya dosya bulucu** (boyut + SHA-256), güvenli disk temizliği.
 - **Başlangıç uygulamaları** ve **Hizmetler:** Görev Yöneticisi ile uyumlu açma / kapama; kritik Windows hizmetleri korunur.
 - **Zamanlayıcılar:** RAM temizliği ve uygulama güncellemesi için Wingry kapalıyken de çalışan Windows görevleri.
+- **Arka planda çalışma:** Pencere kapatılınca Wingry bildirim alanında çalışmayı sürdürür (Ayarlar'dan kapatılabilir);
+  çıkmak için simgeye sağ tıklayın.
 
 ### İnce ayarlar ([Win11Debloat](https://github.com/Raphire/Win11Debloat) tanımlarıyla)
 Gizlilik ve telemetri, Yapay zekâ (Copilot, Recall), Başlat menüsü ve arama, Görev çubuğu, Dosya Gezgini, Görünüm,
@@ -63,7 +66,10 @@ Windows Update, Oyun, Çoklu görev, İsteğe bağlı özellikler — her katego
 - **Güç ve pil:** Güç planı, Nihai performans planı, hazırda bekletme, pil sağlık raporu.
 - **Bağlam menüsü:** Sağ tık girdilerini gizle / göster (geri alınabilir, yönetici gerekmez).
 - **Sistem onarımı:** Disk sağlığı, DISM ve SFC onarımı.
-- **Hosts dosyası:** Düzenleyici ve reklam / izleyici engelleme listesi.
+
+### Şirket (domain üyesi bilgisayarlarda)
+- **Active Directory görüntüleyici:** Kullanıcılar, gruplar ve bilgisayarlar; arama, süzgeçler (kilitli, devre dışı, parolası dolacak,
+  90 gündür oturum açmayan), grup üyelikleri ve CSV'ye aktarma. Yalnızca okur; varsayılan olarak kapalıdır, Ayarlar'dan açılır.
 
 Başlık çubuğundaki arama kutusu sayfaları, ince ayarları ve winget deposunu birlikte arar.
 
@@ -114,7 +120,7 @@ Geliştirirken: `dotnet build src\Wingry -c Debug`.
 | Parametre | İş |
 |---|---|
 | `--sayfa <ad>` | Belirli sayfayla aç: `dashboard`, `apps`, `memory`, `disk`, `startup`, `services`, `settings`, `tweak:AI`… |
-| `--baslangic` | Oturum açılışında kullanılır; isteğe göre simge durumunda açar |
+| `--baslangic` | Oturum açılışında kullanılır; isteğe göre pencere açmadan bildirim alanında bekler |
 | `--task ram [--deep]` | Arayüzsüz RAM temizliği (zamanlanmış görev) |
 | `--task update [--notify]` | Arayüzsüz güncelleme ya da yalnızca bildirim |
 | `--task profil <dosya.json>` | Bu bilgisayarın profilini dışa aktarır (betiklerle yedekleme) |
@@ -144,6 +150,5 @@ Wingry [MIT Lisansı](LICENSE) ile yayımlanır.
 - İnce ayar ve gereksiz uygulama tanımları: [Win11Debloat](https://github.com/Raphire/Win11Debloat), © Raphire, MIT —
   `src/Wingry/Data/Win11Debloat/LICENSE.txt`
 - Arayüz bileşenleri: Windows Community Toolkit, MIT
-- Reklam engelleme listesi: [StevenBlack/hosts](https://github.com/StevenBlack/hosts) (isteğe bağlı, uygulama içinden indirilir)
 
 Önceki PyQt sürümü (Wingy) [`v0-python`](https://github.com/ynsmrtpc/wingry/tree/v0-python) etiketinde duruyor.

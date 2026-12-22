@@ -114,8 +114,11 @@
                 <NavigationViewItem Content="Sistem onarımı" Tag="repair">
                     <NavigationViewItem.Icon><FontIcon Glyph="&#xE90F;" /></NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Content="Hosts dosyası" Tag="hosts">
-                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE774;" /></NavigationViewItem.Icon>
+                <!-- Yalnızca domain üyesi bilgisayarda ve Ayarlar'dan açılırsa görünür -->
+                <NavigationViewItemSeparator x:Name="CompanySeparator" Visibility="Collapsed" />
+                <NavigationViewItemHeader x:Name="CompanyHeader" Content="Şirket" Visibility="Collapsed" />
+                <NavigationViewItem x:Name="NavDirectory" Content="Active Directory" Tag="ad" Visibility="Collapsed">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE716;" /></NavigationViewItem.Icon>
                 </NavigationViewItem>
                 <NavigationViewItemSeparator />
                 <NavigationViewItemHeader x:Name="TweaksHeader" Content="İnce ayarlar" />

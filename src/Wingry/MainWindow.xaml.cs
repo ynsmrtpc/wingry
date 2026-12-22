@@ -33,6 +33,7 @@ public sealed partial class MainWindow : Window
             op.PreferredMinimumHeight = 620;
         }
         CenterOnScreen(1280, 860);
+        AppWindow.Closing += OnClosing;
 
         ApplyTheme(Settings.GetString(Settings.Theme, "sistem"));
         OperationQueue.Init(DispatcherQueue);
@@ -42,6 +43,7 @@ public sealed partial class MainWindow : Window
 
         BuildTweakMenu();
         BuildSearchIndex();
+        UpdateCompanyMenu();
 
         Nav.Loaded += (_, _) => { UpdateNavTooltips(); HideNavScrollBar(); };
         AppState.Changed += UpdateBadges;
@@ -55,6 +57,39 @@ public sealed partial class MainWindow : Window
     }
 
     private bool _navReady;
+
+    /// <summary>Pencere gizli (bildirim alanında) mı ya da hiç gösterilmedi mi?</summary>
+    public bool IsInBackground => !AppWindow.IsVisible;
+
+    /// <summary>
+    /// Kapat düğmesi: ayar açıksa (varsayılan) uygulamadan çıkmak yerine pencereyi gizler;
+    /// Wingry bildirim alanında çalışmaya devam eder (RAM eşiği, güncelleme denetimi, işlemler).
+    /// </summary>
+    private void OnClosing(AppWindow sender, AppWindowClosingEventArgs args)
+    {
+        if (App.ExitRequested) return;
+        if (!TrayIcon.IsActive || !Settings.GetBool(TrayIcon.CloseToTraySetting, true))
+        {
+            // Pencereyle birlikte uygulama da kapanacak
+            args.Cancel = !App.ConfirmExit();
+            return;
+        }
+        args.Cancel = true;
+        sender.Hide();
+        TrayIcon.ShowFirstTimeHint();
+    }
+
+    /// <summary>Bildirim alanından ya da Wingry yeniden başlatılınca pencereyi göster ve öne getir.</summary>
+    public void ShowFromBackground()
+    {
+        AppWindow.Show(true);
+        if (AppWindow.Presenter is OverlappedPresenter op && op.State == OverlappedPresenterState.Minimized) op.Restore();
+        Activate();
+        SetForegroundWindow(WinRT.Interop.WindowNative.GetWindowHandle(this));
+    }
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern bool SetForegroundWindow(nint hwnd);
     private string? _startTag;
     private object? _startParam;
 
@@ -103,6 +138,17 @@ public sealed partial class MainWindow : Window
         });
     }
 
+    /// <summary>"Şirket" bölümünü ayara göre göster / gizle (açılışta ve ayar değişince).</summary>
+    public void UpdateCompanyMenu()
+    {
+        bool on = DirectoryService.IsEnabled;
+        CompanySeparator.Visibility = CompanyHeader.Visibility = NavDirectory.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
+        _searchIndex.RemoveAll(s => s.Tag == "ad");
+        if (!on) return;
+        foreach (var text in new[] { "Active Directory", "Domain kullanıcıları", "Domain grupları", "Domain bilgisayarları" })
+            _searchIndex.Add(new SearchItem(text, "Şirket", "ad", null));
+    }
+
     private void BuildSearchIndex()
     {
         void Page(string text, string tag, string detail = "Sayfa", object? p = null) => _searchIndex.Add(new SearchItem(text, detail, tag, p));
@@ -134,8 +180,6 @@ public sealed partial class MainWindow : Window
         Page("Bağlam menüsü", "contextmenu", "Araçlar");
         Page("SFC / DISM onarım", "repair", "Sistem onarımı");
         Page("Disk sağlığı", "repair", "Sistem onarımı");
-        Page("Hosts dosyası", "hosts", "Araçlar");
-        Page("Reklam engelleme", "hosts", "Hosts dosyası");
         Page("Kopya dosyalar", "disk", "Disk alanı", "dups");
         Page("Windows hizmetleri", "services", "Hizmetler");
         Page("Paket oluştur / içe aktar", "apps", "Uygulamalar", new AppsPage.Args("bundles", null));
@@ -201,7 +245,7 @@ public sealed partial class MainWindow : Window
             case "power": page = typeof(PowerPage); break;
             case "contextmenu": page = typeof(ContextMenuPage); break;
             case "repair": page = typeof(RepairPage); break;
-            case "hosts": page = typeof(HostsPage); break;
+            case "ad" when DirectoryService.IsEnabled: page = typeof(DirectoryPage); break;
             case "bloat": page = typeof(BloatwarePage); break;
             case "ops": page = typeof(OperationsPage); break;
             case "settings": page = typeof(SettingsPage); break;
@@ -236,7 +280,7 @@ public sealed partial class MainWindow : Window
             nameof(PowerPage) => "power",
             nameof(ContextMenuPage) => "contextmenu",
             nameof(RepairPage) => "repair",
-            nameof(HostsPage) => "hosts",
+            nameof(DirectoryPage) => "ad",
             nameof(BloatwarePage) => "bloat",
             nameof(OperationsPage) => "ops",
             nameof(TweaksPage) => e.Parameter is TweaksPage.Args a ? "tweak:" + a.CategoryId : null,

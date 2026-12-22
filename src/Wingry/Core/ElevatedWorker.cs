@@ -105,7 +105,7 @@ public static class ElevatedWorker
                 _progress = p[1];
                 return "OK: ilerleme";
             case "winget":
-                return RunWinget(p[1], p[2], p.Length > 3 ? p[3] : "");
+                return RunWinget(p[1], p[2], p.Length > 3 ? p[3] : "", p.Length > 4 ? p[4] : "");
             case "clean":
             {
                 var freed = CleanupService.CleanAdminTarget(p[1]);
@@ -147,17 +147,19 @@ public static class ElevatedWorker
     /// süreçten başladığı için ayrıca UAC sorulmaz (sorun: COM sunucusu arka planda olduğundan
     /// UAC penceresi öne gelmiyor, görev çubuğunda yanıp sönüp bekliyordu).
     /// </summary>
-    private static string RunWinget(string action, string id, string source)
+    private static string RunWinget(string action, string id, string source, string version)
     {
         // Kimlik tırnak içinde geçer; tırnak ya da satır sonu içeren kimlik kabul edilmez.
         if (id.Length == 0 || id.IndexOfAny(['"', '\r', '\n', '|']) >= 0) return $"HATA: geçersiz paket kimliği {id}";
         if (action is not ("install" or "upgrade" or "uninstall")) return $"HATA: bilinmeyen işlem {action}";
+        if (version.Length > 0 && !Tools.SafeArg(version)) return $"HATA: geçersiz sürüm {id}";
         if (Cancelled(id)) { Progress($"SONUC|{id}|iptal|İptal edildi"); return $"OK: {id} iptal"; }
 
         Progress($"BASLA|{id}");
         var args = new System.Text.StringBuilder($"{action} --id \"{id}\" -e --silent --disable-interactivity --accept-source-agreements");
         if (action != "uninstall") args.Append(" --accept-package-agreements");
         if (source is "winget" or "msstore") args.Append(" --source ").Append(source);
+        if (version.Length > 0) args.Append(" --version \"").Append(version).Append('"');
 
         var (code, output) = RunTool("winget.exe", args.ToString(), 60 * 60 * 1000);
         uint u = unchecked((uint)code);
@@ -185,7 +187,7 @@ public static class ElevatedWorker
         return string.Join(" / ", lines.TakeLast(3));
     }
 
-    // ---------------------------------------------------------------- araç komutları (ağ, güç, onarım, hosts, sürücü)
+    // ---------------------------------------------------------------- araç komutları (ağ, güç, onarım, sürücü)
 
     private static bool InWingryTemp(string path) =>
         Path.GetFullPath(path).Contains(@"\Wingry\Gecici\", StringComparison.OrdinalIgnoreCase);
@@ -260,18 +262,6 @@ public static class ElevatedWorker
                 if (arg is null) return "HATA: bilinmeyen DISM komutu";
                 var (c, o) = Tools.Run("dism.exe", arg + " /NoRestart", 3 * 60 * 60 * 1000);
                 return c is 0 or 3010 ? Ok("DISM tamamlandı") : $"HATA: DISM çıkış kodu {c}";
-            }
-            case "hosts":
-            {
-                var src = p[2];
-                if (!InWingryTemp(src) || !File.Exists(src)) return "HATA: geçersiz kaynak";
-                var hosts = Path.Combine(Environment.SystemDirectory, @"drivers\etc\hosts");
-                var backupDir = Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(Path.GetFullPath(src)))!, "Yedekler");
-                Directory.CreateDirectory(backupDir);
-                if (File.Exists(hosts)) File.Copy(hosts, Path.Combine(backupDir, $"hosts-{DateTime.Now:yyyyMMdd-HHmmss}"), true);
-                File.Copy(src, hosts, true);
-                Tools.Cmd("ipconfig /flushdns");
-                return Ok("hosts kaydedildi");
             }
             case "surucu-yedek":
             {
