@@ -65,6 +65,8 @@ No .NET or other runtime needs to be installed.
 Privacy and telemetry, AI (Copilot, Recall), Start menu and search, taskbar, File Explorer, appearance,
 Windows Update, gaming, multitasking and optional features, each on its own page. Switches show the machine's
 **current** state; changes are collected and applied in one go. Removing unwanted Store apps lives here too.
+On top of Win11Debloat: Office telemetry, new Outlook migration, activity history and cloud clipboard, cloud content in
+search, extra Edge privacy, lock screen notifications, AI agents, and Defender sample submission as a separate switch.
 
 ### Tools
 - **Migration and backup:** save this PC's profile (apps, tweaks, startup preferences) to one file and

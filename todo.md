@@ -69,15 +69,33 @@ bunlar karşılaştırma için bakılmaya değer.
 ### 5. PatchMyPC, PDQ, O&O ShutUp
 
 - **O&O ShutUp10++:** Büyük ölçüde zaten var (Win11Debloat tabanlı İnce Ayarlar sayfaları).
-  Eksikler O&O'nun listesiyle karşılaştırılıp tamamlanabilir.
+  **Yapıldı:** O&O 3.8 listesiyle karşılaştırıldı, 7 yeni anahtar eklendi, Defender örnek gönderimi telemetriden ayrıldı.
+  Bilerek alınmayanlar: SmartScreen, Defender bulut koruması ve Windows Update'i kapatma gibi güvenliği düşüren ayarlar;
+  Dosya Gezgini yapay zekâ eylemleri ve kilit ekranı pencere öğeleri (Microsoft kaynaklarıyla doğrulanamadı).
 - **PDQ (Deploy + Inventory):** Madde 2 ve 4'ün aynısı.
 - **PatchMyPC:** Farkı, winget deposunda olmayan uygulamaları da güncellemesi. Bunun için Wingry'nin
   kendi kataloğu (indirme adresi, sessiz kurulum parametresi, sürüm tespiti) gerekir. Bakımı sürekli emek ister.
 
+## Kalan işler (22 Aralık 2026)
+
+**1.1.0 yayınlanmadan önce denenecekler** (kod `surum-1.1.0` dalında, sürüm henüz yayınlanmadı):
+
+- [ ] Yeni ince ayar anahtarlarını yönetici onayıyla uygula, sayfayı yenile, geri al. Özellikle Office ve Outlook:
+      kullanıcı ilkeleri artık yetkili süreçte, SID ile yazılıyor. Bing, Recall, Copilot ve Click to Do da bundan etkilendi.
+- [ ] Aynı denemeyi yönetici olmayan bir hesapta, UAC'yi başka bir yönetici hesabıyla onaylayarak yap.
+- [ ] Yeni anahtarların sayfalardaki görünümüne bak (Gizlilik, Yapay zekâ, Başlat menüsü ve arama, Diğer).
+- [ ] AD sayfası: arama kutusu, CSV kaydetme penceresi, ağ yokken hata iletisi, domain'e üye olmayan bilgisayar.
+- [ ] Güncelleme istisnaları: ana sürüme sabitlenmiş bir uygulamayı gerçekten güncelle.
+- [ ] Bellek: açık kalan Wingry'nin ~550 MB kullandığı görüldü; sürüyorsa nedenini bul.
+- [ ] Sonra: commit'ten sonra `build.ps1` ile yeniden derle, `master` ile birleştir, sürümü yayınla.
+
+**Sonraki büyük iş:** uzaktan kurulum pilotu. Gerekenler: WinRM açık bir test bilgisayarı, yönetici hesabı ve
+şirkette Intune, PDQ ya da Action1 kullanılıp kullanılmadığı bilgisi.
+
 ## Önerilen sıra
 
-1. **AD entegrasyonu:** Hızlı kazanım, sistemciye çabuk gösterilir.
-2. **Güncelleme istisnaları:** `winget pin` entegrasyonu.
+1. ~~**AD entegrasyonu**~~ Yapıldı.
+2. ~~**Güncelleme istisnaları**~~ Yapıldı.
 3. **Ajansız uzaktan kurulum pilotu:** Birkaç test PC'si, WinRM + Microsoft.WinGet.Client.
 4. **Ajan + sunucu + panel:** Pilot başarılıysa ve hazır bir araç kullanılmıyorsa.
 5. **PatchMyPC tarzı katalog:** En son, ihtiyaç varsa.

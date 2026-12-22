@@ -27,6 +27,20 @@
       "UndoLabel": "Telemetri, izleme ve hedefli reklamları aç",
       "ApplyUndoText": "Telemetri ve tanılama verisi toplama açılıyor"
     },
+    "DisableDefenderSampleSubmission": {
+      "Label": "Defender'ın Microsoft'a dosya örneği göndermesini kapat",
+      "ToolTip": "Microsoft Defender'ın şüpheli bulduğu dosyaları incelenmek üzere Microsoft'a göndermesini kapatır. Gizliliği artırır, ancak yeni çıkan zararlı yazılımların tanınmasını zayıflatabilir; emin değilseniz açık bırakın. Gerçek zamanlı koruma ve bulut koruması kapanmaz.",
+      "ApplyText": "Defender örnek gönderimi kapatılıyor",
+      "UndoLabel": "Defender'ın Microsoft'a dosya örneği göndermesini aç",
+      "ApplyUndoText": "Defender örnek gönderimi açılıyor"
+    },
+    "DisableActivityCloudSync": {
+      "Label": "Etkinlik geçmişini ve bulut panosunu kapat",
+      "ToolTip": "Etkinliklerin kaydedilip Microsoft hesabınıza yüklenmesini ve kopyaladıklarınızın diğer cihazlarla eşitlenmesini kapatır. Bu bilgisayardaki pano geçmişi (Win+V) çalışmaya devam eder. Bu ayar ilke aracılığıyla uygulanır ve bazı seçenekleri kilitler.",
+      "ApplyText": "Etkinlik geçmişi ve bulut panosu kapatılıyor",
+      "UndoLabel": "Etkinlik geçmişini ve bulut panosunu aç",
+      "ApplyUndoText": "Etkinlik geçmişi ve bulut panosu açılıyor"
+    },
     "DisableSuggestions": {
       "Label": "Windows genelindeki ipuçlarını, püf noktalarını ve önerilen içeriği kapat",
       "ToolTip": "Windows'taki birçok dikkat dağıtıcı öğeyi kaldırır. Bildirimler, anımsatıcılar, reklamlar ve diğer kesintiler buna dahildir. Önerilen uygulamaların kendiliğinden yüklenmesini de engeller.",
@@ -62,6 +76,13 @@
       "UndoLabel": "Kilit ekranındaki ipuçlarını ve püf noktalarını aç",
       "ApplyUndoText": "Kilit ekranındaki ipuçları ve püf noktaları açılıyor"
     },
+    "DisableLockScreenNotifications": {
+      "Label": "Kilit ekranında bildirimleri gizle",
+      "ToolTip": "Uygulama bildirimlerinin kilit ekranında görünmesini engeller; bilgisayar kilitliyken başkaları ileti içeriğini göremez. Bu ayar ilke aracılığıyla uygulanır ve bazı seçenekleri kilitler.",
+      "ApplyText": "Kilit ekranı bildirimleri gizleniyor",
+      "UndoLabel": "Kilit ekranında bildirimleri göster",
+      "ApplyUndoText": "Kilit ekranı bildirimleri açılıyor"
+    },
     "EnableDesktopSpotlight": {
       "Label": "Masaüstünde Windows spot ışığını (Spotlight) aç",
       "ToolTip": "Windows spot ışığının masaüstü arka planını ve 'Bu resim hakkında bilgi edinin' kısayolunu geri getirir.",
@@ -88,6 +109,13 @@
       "UndoLabel": "Edge'deki reklamları, önerileri ve haber akışını aç",
       "ApplyUndoText": "Microsoft Edge'deki reklamlar, öneriler ve MSN haber akışı açılıyor"
     },
+    "DisableEdgeExtraTracking": {
+      "Label": "Edge'de ek gizlilik ayarlarını uygula",
+      "ToolTip": "Sitelere izlenmek istemediğinizi bildirir (Do Not Track); kart bilgisi kaydetmeyi ve doldurmayı, sitelerin kayıtlı ödeme yöntemi sorgusunu, görsel aramayı, adres çubuğundaki popüler aramaları, PDF ve Insider tanıtımlarını kapatır. Edge'de kayıtlı kartlarla otomatik doldurma çalışmaz. Bu ayar ilke aracılığıyla uygulanır ve bazı seçenekleri kilitler.",
+      "ApplyText": "Edge ek gizlilik ayarları uygulanıyor",
+      "UndoLabel": "Edge'deki ek gizlilik ayarlarını kaldır",
+      "ApplyUndoText": "Edge ek gizlilik ayarları kaldırılıyor"
+    },
     "DisableCopilot": {
       "Label": "Microsoft Copilot'u kapat",
       "ToolTip": "Windows'un yerleşik yapay zeka asistanı Microsoft Copilot'u kapatır ve kaldırır.",
@@ -108,6 +136,13 @@
       "ApplyText": "Click to Do kapatılıyor",
       "UndoLabel": "Click to Do'yu (yapay zeka destekli metin ve görüntü analizi) aç",
       "ApplyUndoText": "Click to Do açılıyor"
+    },
+    "DisableAIAgents": {
+      "Label": "Ayarlar aracısını ve yapay zekâ aracı bağlayıcılarını kapat",
+      "ToolTip": "Windows Ayarları'ndaki yapay zekâ aramasını ve yapay zekâ aracılarının uygulamalara bağlanmasını kapatır. Microsoft bu ilkeleri yalnızca Enterprise ve Education sürümlerinde destekliyor; Home ve Pro'da etkisi olmayabilir. Bu ayar ilke aracılığıyla uygulanır ve bazı seçenekleri kilitler.",
+      "ApplyText": "Ayarlar aracısı ve aracı bağlayıcıları kapatılıyor",
+      "UndoLabel": "Ayarlar aracısını ve yapay zekâ aracı bağlayıcılarını aç",
+      "ApplyUndoText": "Ayarlar aracısı ve aracı bağlayıcıları açılıyor"
     },
     "DisableAISvcAutoStart": {
       "Label": "Yapay zeka hizmetinin otomatik başlatılmasını engelle",
@@ -181,6 +216,13 @@
       "UndoLabel": "Aramadaki Bing web aramasını ve Copilot tümleştirmesini aç",
       "ApplyUndoText": "Windows aramasındaki Bing web araması ve Copilot tümleştirmesi açılıyor"
     },
+    "DisableSearchCloudContent": {
+      "Label": "Aramada bulut içeriğini, geçmişi ve öne çıkanları kapat",
+      "ToolTip": "Windows aramasında OneDrive, Outlook ve SharePoint gibi hesap içeriklerini, arama geçmişinin tutulmasını ve günün öne çıkan görsellerini kapatır. Bilgisayardaki dosya ve uygulamalar aranmaya devam eder. Bu ayar ilke aracılığıyla uygulanır ve bazı seçenekleri kilitler.",
+      "ApplyText": "Aramada bulut içeriği, geçmiş ve öne çıkanlar kapatılıyor",
+      "UndoLabel": "Aramada bulut içeriğini, geçmişi ve öne çıkanları aç",
+      "ApplyUndoText": "Aramada bulut içeriği, geçmiş ve öne çıkanlar açılıyor"
+    },
     "DisableStoreSearchSuggestions": {
       "Label": "Aramadaki Microsoft Store uygulama önerilerini kapat",
       "ToolTip": "Windows aramasında çıkan Microsoft Store uygulama önerilerini kapatır.",
@@ -194,6 +236,20 @@
       "ApplyText": "Ayarlar uygulamasının 'Giriş' sayfasındaki Microsoft 365 Copilot reklamları gizleniyor",
       "UndoLabel": "Ayarlar uygulamasının 'Giriş' sayfasındaki Microsoft 365 Copilot reklamlarını göster",
       "ApplyUndoText": "Ayarlar uygulamasının 'Giriş' sayfasındaki Microsoft 365 Copilot reklamları gösteriliyor"
+    },
+    "DisableOfficeTelemetry": {
+      "Label": "Office'te telemetriyi, anketleri ve LinkedIn özelliklerini kapat",
+      "ToolTip": "Office uygulamalarının tanılama verisi göndermesini, geri bildirim ve anket pencerelerini ve LinkedIn özelliklerini kapatır. Office 2016 ve sonrası içindir; geri bildirim ve anket ayarları yalnızca Microsoft 365 aboneliğinde etkilidir. Bu ayar ilke aracılığıyla uygulanır ve bazı seçenekleri kilitler.",
+      "ApplyText": "Office telemetrisi, anketleri ve LinkedIn özellikleri kapatılıyor",
+      "UndoLabel": "Office'te telemetriyi, anketleri ve LinkedIn özelliklerini aç",
+      "ApplyUndoText": "Office telemetrisi, anketleri ve LinkedIn özellikleri açılıyor"
+    },
+    "DisableNewOutlookMigration": {
+      "Label": "Yeni Outlook'a otomatik geçişi durdur",
+      "ToolTip": "Klasik Outlook'un kendiliğinden yeni Outlook'a geçmesini engeller ve \"Yeni Outlook'u deneyin\" düğmesini gizler. Yüklüyse yeni Outlook uygulamasını kaldırmaz. Bu ayar ilke aracılığıyla uygulanır ve bazı seçenekleri kilitler.",
+      "ApplyText": "Yeni Outlook'a geçiş durduruluyor",
+      "UndoLabel": "Yeni Outlook'a geçişe izin ver",
+      "ApplyUndoText": "Yeni Outlook'a geçişe izin veriliyor"
     },
     "DisableSettingsHome": {
       "Label": "Ayarlar uygulamasının 'Giriş' sayfasını gizle",

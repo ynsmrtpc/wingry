@@ -56,7 +56,15 @@ public static class ElevatedWorker
             {
                 var file = p[1];
                 if (!IsTrustedRegFile(file)) return $"HATA: güvenilmeyen kayıt dosyası: {file}";
-                var errs = RegFile.Apply(RegFile.Parse(File.ReadAllText(file)), o => o.NeedsAdmin);
+                var ops = RegFile.Parse(File.ReadAllText(file)).Where(o => o.NeedsAdmin).ToList();
+                if (ops.Any(o => o.Hive == Microsoft.Win32.RegistryHive.CurrentUser))
+                {
+                    // Kullanıcı ilkeleri: isteği yapan kullanıcının yüklü kayıt defterine yazılır.
+                    var sid = p.Length > 2 ? p[2] : "";
+                    if (!IsLoadedUser(sid)) return $"HATA: {Path.GetFileName(file)}: kullanıcı kayıt defteri bulunamadı";
+                    ops = ops.Select(o => o.ForUser(sid)).ToList();
+                }
+                var errs = RegFile.Apply(ops);
                 return errs.Count == 0 ? $"OK: {Path.GetFileName(file)}" : "HATA: " + string.Join("; ", errs);
             }
             case "tasks":
@@ -273,6 +281,14 @@ public static class ElevatedWorker
             }
         }
         return "HATA: bilinmeyen araç komutu";
+    }
+
+    private static bool IsLoadedUser(string sid)
+    {
+        try { _ = new System.Security.Principal.SecurityIdentifier(sid); }
+        catch (ArgumentException) { return false; }
+        using var k = Microsoft.Win32.Registry.Users.OpenSubKey(sid);
+        return k is not null;
     }
 
     private static bool IsTrustedRegFile(string file)

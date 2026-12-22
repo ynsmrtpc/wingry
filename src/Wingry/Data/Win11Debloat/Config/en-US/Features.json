@@ -27,6 +27,20 @@
       "UndoLabel": "Enable telemetry, tracking & targeted ads",
       "ApplyUndoText": "Enabling telemetry and diagnostic data collection"
     },
+    "DisableDefenderSampleSubmission": {
+      "Label": "Stop Defender from sending file samples to Microsoft",
+      "ToolTip": "Stops Microsoft Defender from sending suspicious files to Microsoft for analysis. This improves privacy but can weaken detection of new malware; leave it off if unsure. Real-time and cloud-delivered protection are not turned off.",
+      "ApplyText": "Disabling Defender sample submission",
+      "UndoLabel": "Let Defender send file samples to Microsoft",
+      "ApplyUndoText": "Enabling Defender sample submission"
+    },
+    "DisableActivityCloudSync": {
+      "Label": "Disable activity history & cloud clipboard",
+      "ToolTip": "Stops activities from being recorded and uploaded to your Microsoft account, and stops copied items from syncing to other devices. Local clipboard history (Win+V) keeps working. This feature uses policies, which will lock down certain settings.",
+      "ApplyText": "Disabling activity history and cloud clipboard",
+      "UndoLabel": "Enable activity history & cloud clipboard",
+      "ApplyUndoText": "Enabling activity history and cloud clipboard"
+    },
     "DisableSuggestions": {
       "Label": "Disable tips, tricks & suggested content throughout Windows",
       "ToolTip": "This setting removes many annoying distractions from Windows. This includes things like notifications, reminders, ads and other interruptions. It also prevents automated installation of suggested apps.",
@@ -62,6 +76,13 @@
       "UndoLabel": "Enable tips & tricks on the lock screen",
       "ApplyUndoText": "Enabling tips & tricks on the lock screen"
     },
+    "DisableLockScreenNotifications": {
+      "Label": "Hide notifications on the lock screen",
+      "ToolTip": "Prevents app notifications from appearing on the lock screen, so others can't read them while the PC is locked. This feature uses policies, which will lock down certain settings.",
+      "ApplyText": "Hiding lock screen notifications",
+      "UndoLabel": "Show notifications on the lock screen",
+      "ApplyUndoText": "Enabling lock screen notifications"
+    },
     "EnableDesktopSpotlight": {
       "Label": "Enable Windows spotlight desktop background and shortcut",
       "ToolTip": "Restores the Windows spotlight desktop background and the 'Learn about this picture' shortcut.",
@@ -88,6 +109,13 @@
       "UndoLabel": "Enable ads, suggestions and newsfeed in Edge",
       "ApplyUndoText": "Enabling ads, suggestions and the MSN news feed in Microsoft Edge"
     },
+    "DisableEdgeExtraTracking": {
+      "Label": "Apply extra privacy settings in Edge",
+      "ToolTip": "Sends Do Not Track requests and turns off saving and filling payment cards, payment method queries by sites, visual search, trending searches in the address bar, and PDF and Insider promotions. Autofill with cards saved in Edge stops working. This feature uses policies, which will lock down certain settings.",
+      "ApplyText": "Applying extra privacy settings in Microsoft Edge",
+      "UndoLabel": "Remove extra privacy settings in Edge",
+      "ApplyUndoText": "Removing extra privacy settings in Microsoft Edge"
+    },
     "DisableCopilot": {
       "Label": "Disable Microsoft Copilot",
       "ToolTip": "This will disable and uninstall Microsoft Copilot, Windows' built-in AI assistant.",
@@ -108,6 +136,13 @@
       "ApplyText": "Disabling Click to Do",
       "UndoLabel": "Enable Click To Do, AI text & image analysis",
       "ApplyUndoText": "Enabling Click to Do"
+    },
+    "DisableAIAgents": {
+      "Label": "Disable the Settings agent & AI agent connectors",
+      "ToolTip": "Turns off AI search in Windows Settings and connections from AI agents to apps. Microsoft only supports these policies on Enterprise and Education editions; they may have no effect on Home and Pro. This feature uses policies, which will lock down certain settings.",
+      "ApplyText": "Disabling the Settings agent and agent connectors",
+      "UndoLabel": "Enable the Settings agent & AI agent connectors",
+      "ApplyUndoText": "Enabling the Settings agent and agent connectors"
     },
     "DisableAISvcAutoStart": {
       "Label": "Prevent AI service from starting automatically",
@@ -174,6 +209,13 @@
       "UndoLabel": "Enable Bing web search & Copilot integration in search",
       "ApplyUndoText": "Enabling Bing web search & Copilot integration in Windows search"
     },
+    "DisableSearchCloudContent": {
+      "Label": "Disable cloud content, history & highlights in search",
+      "ToolTip": "Turns off account content such as OneDrive, Outlook and SharePoint, search history and daily highlights in Windows Search. Local files and apps can still be searched. This feature uses policies, which will lock down certain settings.",
+      "ApplyText": "Disabling cloud content, history and highlights in search",
+      "UndoLabel": "Enable cloud content, history & highlights in search",
+      "ApplyUndoText": "Enabling cloud content, history and highlights in search"
+    },
     "DisableStoreSearchSuggestions": {
       "Label": "Disable Microsoft Store app suggestions in search",
       "ToolTip": "This will disable the Microsoft Store app suggestions in Windows search.",
@@ -194,6 +236,20 @@
       "ApplyText": "Disabling Microsoft 365 Copilot ads in Settings Home",
       "UndoLabel": "Show Microsoft 365 Copilot ads in Settings Home",
       "ApplyUndoText": "Enabling Microsoft 365 Copilot ads in Settings Home"
+    },
+    "DisableOfficeTelemetry": {
+      "Label": "Disable telemetry, surveys & LinkedIn features in Office",
+      "ToolTip": "Stops Office apps from sending diagnostic data, and turns off feedback and survey prompts and LinkedIn features. For Office 2016 and later; the feedback and survey settings only apply to Microsoft 365 subscriptions. This feature uses policies, which will lock down certain settings.",
+      "ApplyText": "Disabling telemetry, surveys and LinkedIn features in Office",
+      "UndoLabel": "Enable telemetry, surveys & LinkedIn features in Office",
+      "ApplyUndoText": "Enabling telemetry, surveys and LinkedIn features in Office"
+    },
+    "DisableNewOutlookMigration": {
+      "Label": "Stop automatic migration to the new Outlook",
+      "ToolTip": "Prevents classic Outlook from switching to the new Outlook by itself and hides the \"Try the new Outlook\" toggle. It does not uninstall the new Outlook app. This feature uses policies, which will lock down certain settings.",
+      "ApplyText": "Stopping migration to the new Outlook",
+      "UndoLabel": "Allow migration to the new Outlook",
+      "ApplyUndoText": "Allowing migration to the new Outlook"
     },
     "DisableSettingsHome": {
       "Label": "Hide Settings 'Home' page",

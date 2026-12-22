@@ -15,7 +15,7 @@ public sealed class TweakResult
 }
 
 /// <summary>
-/// İnce ayarları uygular / geri alır. HKCU bu süreçte, yönetici isteyen her şey tek UAC ile
+/// İnce ayarları uygular / geri alır. HKCU (ilkeler hariç) bu süreçte, yönetici isteyen her şey tek UAC ile
 /// işçide yapılır. Değişmeden önce etkilenen değerler .reg olarak yedeklenir.
 /// </summary>
 public static class TweakService
@@ -76,6 +76,11 @@ public static class TweakService
         lock (FeatureStateCache) FeatureStateCache[name] = on;
         return on;
     }
+
+    /// <summary>İşçi komutu; SID, kullanıcı ilkelerinin doğru hesaba yazılması için eklenir.</summary>
+    private static string RegCommand(string path) =>
+        $"reg|{path}|{System.Security.Principal.WindowsIdentity.GetCurrent().User?.Value}";
+
     public static async Task<TweakResult> ApplyAsync(IReadOnlyList<TweakChange> changes, bool createRestorePoint = false)
     {
         var result = new TweakResult();
@@ -99,7 +104,7 @@ public static class TweakService
         var admin = new List<string>();
         if (createRestorePoint) admin.Add("restorepoint");
         foreach (var (_, path, ops) in regWork)
-            if (ops.Any(o => o.NeedsAdmin)) admin.Add("reg|" + path);
+            if (ops.Any(o => o.NeedsAdmin)) admin.Add(RegCommand(path));
         foreach (var c in changes)
         {
             if (c.Feature.Id == "DisableTelemetry") admin.Add(c.Apply ? "tasks|disable" : "tasks|enable");
@@ -178,7 +183,7 @@ public static class TweakService
         var errors = RegFile.Apply(ops, o => !o.NeedsAdmin);
         if (ops.Any(o => o.NeedsAdmin))
         {
-            var w = await Elevation.RunAsync(["reg|" + file]);
+            var w = await Elevation.RunAsync([RegCommand(file)]);
             if (!w.Started) errors.Add(w.Error ?? "Yönetici izni yok");
             errors.AddRange(w.Lines.Where(l => l.StartsWith("HATA", StringComparison.Ordinal)));
         }

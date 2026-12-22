@@ -10,8 +10,24 @@ public enum RegOpKind { CreateKey, DeleteKey, SetValue, DeleteValue }
 public sealed record RegOp(RegistryHive Hive, string SubKey, RegOpKind Kind, string? Name = null,
     RegistryValueKind ValueKind = RegistryValueKind.Unknown, object? Data = null)
 {
-    /// <summary>HKCU dışındaki her şey yönetici ister (HKCR yazmaları HKLM\Software\Classes'a düşer).</summary>
-    public bool NeedsAdmin => Hive != RegistryHive.CurrentUser;
+    /// <summary>
+    /// HKCU dışındaki her şey yönetici ister (HKCR yazmaları HKLM\Software\Classes'a düşer).
+    /// HKCU'daki ilke anahtarları da öyle: kullanıcı kendi ilkelerini yalnızca okuyabilir.
+    /// </summary>
+    public bool NeedsAdmin => Hive != RegistryHive.CurrentUser || IsUserPolicy;
+
+    private bool IsUserPolicy => UserPolicyRoots.Any(r =>
+        SubKey.StartsWith(r, StringComparison.OrdinalIgnoreCase) && (SubKey.Length == r.Length || SubKey[r.Length] == '\\'));
+
+    private static readonly string[] UserPolicyRoots = [@"Software\Policies", @"Software\Microsoft\Windows\CurrentVersion\Policies"];
+
+    /// <summary>
+    /// HKCU işlemini HKEY_USERS\SID altına taşır. UAC başka bir yönetici hesabıyla onaylanırsa
+    /// işçinin HKCU'su o yöneticinindir; ayar yine isteği yapan kullanıcıya yazılmalıdır.
+    /// </summary>
+    public RegOp ForUser(string sid) => Hive == RegistryHive.CurrentUser
+        ? this with { Hive = RegistryHive.Users, SubKey = sid + "\\" + SubKey }
+        : this;
 }
 
 /// <summary>.reg dosyası ayrıştırıcı + uygulayıcı + durum denetleyici. reg.exe çağırmaz.</summary>

@@ -350,6 +350,22 @@
       "MaxVersion": null
     },
     {
+      "FeatureId": "DisableDefenderSampleSubmission",
+      "Category": "Privacy & Suggested Content",
+      "RegistryKey": "Disable_Defender_Sample_Submission.reg",
+      "RegistryUndoKey": "Enable_Defender_Sample_Submission.reg",
+      "MinVersion": null,
+      "MaxVersion": null
+    },
+    {
+      "FeatureId": "DisableActivityCloudSync",
+      "Category": "Privacy & Suggested Content",
+      "RegistryKey": "Disable_Activity_And_Cloud_Clipboard.reg",
+      "RegistryUndoKey": "Enable_Activity_And_Cloud_Clipboard.reg",
+      "MinVersion": null,
+      "MaxVersion": null
+    },
+    {
       "FeatureId": "DisableSuggestions",
       "Category": "Privacy & Suggested Content",
       "Priority": 2,
@@ -394,6 +410,14 @@
       "MaxVersion": null
     },
     {
+      "FeatureId": "DisableLockScreenNotifications",
+      "Category": "Privacy & Suggested Content",
+      "RegistryKey": "Disable_Lockscreen_Notifications.reg",
+      "RegistryUndoKey": "Enable_Lockscreen_Notifications.reg",
+      "MinVersion": null,
+      "MaxVersion": null
+    },
+    {
       "FeatureId": "EnableDesktopSpotlight",
       "Category": "Appearance",
       "RegistryKey": "Enable_Desktop_Spotlight.reg",
@@ -426,6 +450,14 @@
       "MaxVersion": null
     },
     {
+      "FeatureId": "DisableEdgeExtraTracking",
+      "Category": "Privacy & Suggested Content",
+      "RegistryKey": "Disable_Edge_Extra_Privacy.reg",
+      "RegistryUndoKey": "Enable_Edge_Extra_Privacy.reg",
+      "MinVersion": null,
+      "MaxVersion": null
+    },
+    {
       "FeatureId": "DisableCopilot",
       "Category": "AI",
       "RegistryKey": "Disable_Copilot.reg",
@@ -447,6 +479,14 @@
       "RegistryKey": "Disable_Click_to_Do.reg",
       "RegistryUndoKey": "Enable_Click_to_Do.reg",
       "MinVersion": 22621,
+      "MaxVersion": null
+    },
+    {
+      "FeatureId": "DisableAIAgents",
+      "Category": "AI",
+      "RegistryKey": "Disable_AI_Agents.reg",
+      "RegistryUndoKey": "Enable_AI_Agents.reg",
+      "MinVersion": 26100,
       "MaxVersion": null
     },
     {
@@ -538,6 +578,14 @@
       "MaxVersion": null
     },
     {
+      "FeatureId": "DisableSearchCloudContent",
+      "Category": "Start Menu & Search",
+      "RegistryKey": "Disable_Search_Cloud_Content.reg",
+      "RegistryUndoKey": "Enable_Search_Cloud_Content.reg",
+      "MinVersion": null,
+      "MaxVersion": null
+    },
+    {
       "FeatureId": "DisableStoreSearchSuggestions",
       "Category": "Start Menu & Search",
       "RegistryKey": null,
@@ -560,6 +608,22 @@
       "RegistryKey": "Disable_Settings_365_Ads.reg",
       "RegistryUndoKey": "Enable_Settings_365_Ads.reg",
       "MinVersion": 22000,
+      "MaxVersion": null
+    },
+    {
+      "FeatureId": "DisableOfficeTelemetry",
+      "Category": "Privacy & Suggested Content",
+      "RegistryKey": "Disable_Office_Telemetry.reg",
+      "RegistryUndoKey": "Enable_Office_Telemetry.reg",
+      "MinVersion": null,
+      "MaxVersion": null
+    },
+    {
+      "FeatureId": "DisableNewOutlookMigration",
+      "Category": "Other",
+      "RegistryKey": "Disable_New_Outlook_Migration.reg",
+      "RegistryUndoKey": "Enable_New_Outlook_Migration.reg",
+      "MinVersion": null,
       "MaxVersion": null
     },
     {

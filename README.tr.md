@@ -57,6 +57,8 @@ Yerel WinUI 3 arayüzü · winget ile kur / güncelle / kaldır · RAM ve disk a
 Gizlilik ve telemetri, Yapay zekâ (Copilot, Recall), Başlat menüsü ve arama, Görev çubuğu, Dosya Gezgini, Görünüm,
 Windows Update, Oyun, Çoklu görev, İsteğe bağlı özellikler — her kategori ayrı sayfada. Anahtarlar bilgisayarın
 **şu anki** durumunu gösterir; değişiklikler toplanıp tek seferde uygulanır. Gereksiz Store uygulamalarını kaldırma da burada.
+Win11Debloat'a ek olarak: Office telemetrisi, yeni Outlook'a geçiş, etkinlik geçmişi ve bulut panosu, aramada bulut içeriği,
+Edge ek gizlilik, kilit ekranı bildirimleri, yapay zekâ aracıları ve ayrı bir anahtar olarak Defender örnek gönderimi.
 
 ### Araçlar
 - **Taşıma ve yedek:** Bu bilgisayarın profilini (uygulamalar, ince ayarlar, başlangıç tercihleri) tek dosyaya kaydet,
